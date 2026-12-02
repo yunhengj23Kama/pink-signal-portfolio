@@ -110,6 +110,41 @@
       ]
     },
     {
+      "id": "ji-ming-yue",
+      "title": "Ji Ming Yue (寄明月)",
+      "category": "Performance",
+      "medium": "Underground idol performance",
+      "summary": "A vocal and dance cover from my work as KAMA, an underground idol performing while studying in the United States.",
+      "role": "Vocals and dance",
+      "concept": "I sing live over a backing track while performing the choreography. The video had approximately 550,000 views on Bilibili as of December 2, 2026.",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://player.bilibili.com/player.html?bvid=BV1v5yHzEExc&autoplay=0",
+          "label": "Ji Ming Yue (寄明月) · Vocal and dance performance",
+          "fallbackUrl": "https://www.bilibili.com/video/BV1v5yHzEExc/",
+          "fallbackLabel": "Watch on Bilibili"
+        }
+      ]
+    },
+    {
+      "id": "idol",
+      "title": "IDOL (アイドル)",
+      "category": "Performance",
+      "medium": "Underground idol performance",
+      "summary": "A vocal and dance cover of YOASOBI’s “Idol,” performed as KAMA.",
+      "role": "Vocals and dance",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://www.tiktok.com/player/v1/7441296236205952286?autoplay=0",
+          "label": "IDOL (アイドル) · Vocal and dance performance",
+          "fallbackUrl": "https://www.tiktok.com/@kama.yun/video/7441296236205952286",
+          "fallbackLabel": "Watch on TikTok"
+        }
+      ]
+    },
+    {
       "id": "dream-weaver",
       "title": "Dream Weaver",
       "category": "Sound",
