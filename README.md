@@ -1,4 +1,4 @@
-# PINK SIGNAL
+# Yunheng (Scarlett) Jiang (aka KAMA)
 
 一个可以直接放进 GitHub 仓库、通过 GitHub Pages 发布的研究生申请作品集。网站使用原生 HTML、CSS 和 JavaScript，不需要安装依赖或执行构建命令。
 
