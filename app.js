@@ -22,6 +22,83 @@ function safeExternal(label, href, className) {
   }
 }
 
+const artworkMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const artworkDrawers = new WeakMap();
+const visibleArtwork = new Set();
+let motionPaused = false;
+let motionFrame;
+let lastDraw = 0;
+
+function tickArtwork(now) {
+  if (now - lastDraw >= 1000 / 24) {
+    lastDraw = now;
+    for (const art of visibleArtwork) artworkDrawers.get(art)(now / 1000);
+  }
+  motionFrame = requestAnimationFrame(tickArtwork);
+}
+
+function syncArtworkMotion() {
+  const playing = !motionPaused && !artworkMotion.matches;
+  if (playing && visibleArtwork.size) {
+    if (motionFrame === undefined) motionFrame = requestAnimationFrame(tickArtwork);
+  } else if (motionFrame !== undefined) {
+    cancelAnimationFrame(motionFrame);
+    motionFrame = undefined;
+  }
+  if (artworkMotion.matches) {
+    for (const art of visibleArtwork) artworkDrawers.get(art)(0);
+  }
+  const control = document.getElementById("artwork-motion");
+  if (control) {
+    control.style.display = artworkMotion.matches ? "none" : "";
+    control.textContent = motionPaused ? "Play artwork motion" : "Pause artwork motion";
+  }
+}
+
+const artworkObserver = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (target.isConnected && isIntersecting) visibleArtwork.add(target);
+    else visibleArtwork.delete(target);
+  }
+  syncArtworkMotion();
+});
+
+function watchArtwork(element, draw) {
+  draw(0);
+  element.dataset.motionArtwork = "";
+  artworkDrawers.set(element, draw);
+  artworkObserver.observe(element);
+  return element;
+}
+
+function clearArtwork(root) {
+  for (const art of root.querySelectorAll("[data-motion-artwork]")) {
+    artworkObserver.unobserve(art);
+    visibleArtwork.delete(art);
+  }
+  syncArtworkMotion();
+}
+
+function coverImage(project, attributes = {}) {
+  const image = create("img", null, {src: project.cover, alt: "", ...attributes});
+  if (project.id !== "the-wheel-of-fate") return image;
+  return watchArtwork(image, seconds => {
+    const drift = (1 - Math.cos(seconds * .55)) / 2;
+    image.style.transform = "scale(" + (1 + drift * .045) + ")";
+  });
+}
+
+artworkMotion.addEventListener("change", syncArtworkMotion);
+const motionControl = create("button", "Pause artwork motion", {
+  type: "button", id: "artwork-motion", class: "button"
+});
+motionControl.addEventListener("click", () => {
+  motionPaused = !motionPaused;
+  syncArtworkMotion();
+});
+document.querySelector("footer").append(motionControl);
+syncArtworkMotion();
+
 function projectArtwork(kind) {
   const canvas = create("canvas", null, {width: 840, height: 360, "aria-hidden": "true"});
   const ink = canvas.getContext("2d");
@@ -30,9 +107,6 @@ function projectArtwork(kind) {
   const glow = ink.createRadialGradient(210, 82, 4, 210, 82, 242);
   glow.addColorStop(0, "#482038");
   glow.addColorStop(1, "#0b080d");
-  ink.fillStyle = glow;
-  ink.fillRect(0, 0, 420, 180);
-
   const pink = "#ff89cb";
   const pale = "#ffd4ea";
   const dim = "#844265";
@@ -66,107 +140,184 @@ function projectArtwork(kind) {
     shape([[x, y-size], [x+size/5, y-size/5], [x+size, y], [x+size/5, y+size/5], [x, y+size], [x-size/5, y+size/5], [x-size, y], [x-size/5, y-size/5]], color);
   }
 
-  switch (kind) {
-    case "moon": {
-      disc(211, 74, 47, "#fc9bd3", true);
-      disc(232, 59, 43, "#211020", true);
-      for (let index = 0; index < 22; index += 1) {
-        const y = 122 + index * 2.6;
-        const half = 6 + index * 2 + Math.sin(index * 1.8) * 10;
-        lines([[210-half, y], [210+half, y]], index % 3 ? dim : pink);
-      }
-      [[136, 48, 5], [275, 56, 4], [302, 103, 6], [108, 93, 3]].forEach(([x,y,s]) => star(x,y,s,pale));
-      break;
-    }
-    case "spotlight": {
-      for (let index = 0; index < 6; index += 1) {
-        const y = 38 + index * 21;
-        lines([[25,y],[395,y]], "#713b5d");
-        lines([[90+index*18,18],[58+index*49,166]], "#6b3254");
-      }
-      [[147,89,26], [210,88,53], [273,89,26]].forEach(([x,y,s]) => {
-        star(x+2,y+3,s,"#a02e70");
-        star(x,y,s,pale);
-      });
-      disc(210, 88, 63, pink);
-      break;
-    }
-    case "stage": {
-      shape([[60,0],[82,0],[239,152],[149,152]], "#c8538d70");
-      shape([[343,0],[362,0],[269,152],[174,152]], "#f69ccb64");
-      shape([[199,18],[222,18],[286,149],[135,149]], "#f69ccb28");
-      for (let index = 0; index < 10; index += 1) {
-        lines([[0,138+index*5],[420,138+index*5]], index % 3 ? dim : pink);
-        lines([[210,128],[index*53-28,180]], dim);
-      }
-      ink.beginPath();
-      ink.moveTo(210, 126);
-      ink.bezierCurveTo(177, 102, 186, 80, 210, 96);
-      ink.bezierCurveTo(234, 80, 243, 102, 210, 126);
-      ink.strokeStyle = pale;
-      ink.lineWidth = 2;
-      ink.stroke();
-      break;
-    }
-    case "landscape": {
-      disc(269, 49, 27, "#eb78b2", true);
-      for (let layer = 0; layer < 4; layer += 1) {
-        const ridge = [[0,180]];
-        for (let x = 0; x <= 420; x += 6) {
-          const y = 78 + layer*22 - 24*Math.sin(x*.019 + layer) ** 4 + 9*Math.sin(x*.045 + layer);
-          ridge.push([x, y]);
+  function paint(time) {
+    ink.fillStyle = glow;
+    ink.fillRect(0, 0, 420, 180);
+
+    switch (kind) {
+      case "moon": {
+        disc(211, 74, 47, "#fc9bd3", true);
+        disc(232, 59, 43, "#211020", true);
+        for (let index = 0; index < 22; index += 1) {
+          const y = 122 + index * 2.6;
+          const half = 6 + index * 2 + Math.sin(index * 1.8 - time * 2.1) * 10;
+          lines([[210-half, y], [210+half, y]], index % 3 ? dim : pink);
         }
-        shape([...ridge, [420,180]], ["#532a44","#3e1b34","#2b1429","#160e1d"][layer]);
-        lines(ridge.slice(1), ["#a45c84","#8a476f","#663452","#492540"][layer]);
+        [[136, 48, 5], [275, 56, 4], [302, 103, 6], [108, 93, 3]].forEach(([x,y,s]) => star(x,y,s*(.9+.1*Math.cos(time*2.3+x)),pale));
+        break;
       }
-      lines([[203,128],[228,136],[198,145],[232,152],[215,159],[248,166],[208,180]], pink);
-      break;
-    }
-    case "city": {
-      for (let index = 0; index < 15; index += 1) {
-        const x = 20 + index*26;
-        const y = 31 + Math.abs(index-7)*8 + (index*37)%28;
-        ink.fillStyle = index % 2 ? "#281326" : "#341830";
-        ink.fillRect(x, y, 20, 166-y);
-        lines([[x,166],[x,y],[x+20,y],[x+20,166]], index % 3 ? dim : pink);
-        for (let floor = y+8; floor < 161; floor += 8) lines([[x+5,floor],[x+15,floor]], index % 3 ? "#663853" : "#ed8bbe");
+      case "spotlight": {
+        for (let index = 0; index < 6; index += 1) {
+          const y = 38 + index * 21;
+          lines([[25,y],[395,y]], "#713b5d");
+          lines([[90+index*18,18],[58+index*49,166]], "#6b3254");
+        }
+        [[147,89,26], [210,88,53], [273,89,26]].forEach(([x,y,s]) => {
+          s *= 1 + .08*Math.sin(time*2.4 + x/40);
+          star(x+2,y+3,s,"#a02e70");
+          star(x,y,s,pale);
+        });
+        disc(210, 88, 63, pink);
+        break;
       }
-      lines([[0,166],[420,166]], pink, 2);
-      lines([[210,13],[210,35]], pale);
-      break;
-    }
-    case "record": {
-      disc(209, 90, 76, "#160d18", true);
-      for (let radius = 27; radius <= 76; radius += 3) disc(209,90,radius,radius % 2 ? "#713a5c" : "#451d38");
-      disc(209,90,22,pink,true);
-      disc(209,90,4,"#1d0d1b",true);
-      lines([[319,33],[295,62],[287,102],[273,112]], pale, 2);
-      disc(319,33,9,dim);
-      star(98,69,9,pink);
-      star(111,106,4,pale);
-      break;
-    }
-    case "room": {
-      const center = [206,79];
-      [[0,0],[420,0],[0,180],[420,180],[94,180],[320,180]].forEach(point => lines([center,point],dim));
-      [1, .76, .53, .31].forEach(scale => {
-        const x = 154*scale, y = 73*scale;
-        lines([[206-x,79-y],[206+x,79-y],[206+x,79+y],[206-x,79+y],[206-x,79-y]],pink);
-      });
-      lines([[52,152],[360,152]],pale);
-      disc(206,79,6,pale,true);
-      break;
-    }
-    case "theater": {
-      for (let index = 0; index < 7; index += 1) {
-        lines([[40+index*8,150],[40+index*8,36+index*7],[380-index*8,36+index*7],[380-index*8,150]], index % 2 ? dim : "#ad4f81");
+      case "stage": {
+        const sway = Math.sin(time*1.1)*14;
+        shape([[60,0],[82,0],[239+sway,152],[149+sway,152]], "#c8538d70");
+        shape([[343,0],[362,0],[269-sway,152],[174-sway,152]], "#f69ccb64");
+        shape([[199,18],[222,18],[286,149],[135,149]], "#f69ccb28");
+        for (let index = 0; index < 10; index += 1) {
+          lines([[0,138+index*5],[420,138+index*5]], index % 3 ? dim : pink);
+          lines([[210,128],[index*53-28,180]], dim);
+        }
+        ink.beginPath();
+        ink.moveTo(210, 126);
+        ink.bezierCurveTo(177, 102, 186, 80, 210, 96);
+        ink.bezierCurveTo(234, 80, 243, 102, 210, 126);
+        ink.strokeStyle = pale;
+        ink.lineWidth = 2;
+        ink.stroke();
+        break;
       }
-      lines([[0,151],[420,151]],pink,2);
-      lines([[146,127],[170,127],[180,115],[193,140],[211,102],[226,134],[240,119],[251,127],[274,127]],pale,2);
-      break;
+      case "landscape": {
+        const sky = ink.createLinearGradient(0, 0, 0, 180);
+        sky.addColorStop(0, "#4a253b");
+        sky.addColorStop(.65, "#a45c76");
+        sky.addColorStop(1, "#271421");
+        ink.fillStyle = sky;
+        ink.fillRect(0, 0, 420, 180);
+        disc(250, 36, 17, "#ed9db0", true);
+
+        shape([[0,97],[420,93],[420,180],[0,180]], "#241520");
+        shape([[0,116],[134,109],[305,105],[420,115],[420,180],[0,180]], "#392233");
+        shape([[16,67],[105,60],[168,84],[168,114],[16,132]], "#512b3c");
+        shape([[0,69],[13,59],[106,50],[170,71],[186,84],[105,67],[0,84]], "#251324");
+        for (let x = 14; x < 154; x += 12) {
+          const y = x < 104 ? 60 - x*.08 : 51 + (x-104)*.35;
+          lines([[x,y],[x+5,y+11]], "#795165");
+        }
+        for (let x = 29; x <= 109; x += 37) {
+          ink.fillStyle = "#251725";
+          ink.fillRect(x, 87, 23, 24);
+          ink.fillStyle = "#c48193";
+          ink.fillRect(x+3, 90, 17, 14);
+          lines([[x+11,90],[x+11,104]], "#6d4355");
+          lines([[x+3,97],[x+20,97]], "#6d4355");
+        }
+        shape([[299,71],[418,65],[420,129],[299,112]], "#382234");
+        shape([[285,74],[299,62],[409,52],[420,58],[420,72]], "#231322");
+        lines([[179,106],[258,104],[299,105]], "#b57a86", 2);
+
+        for (let index = 0; index < 3; index += 1) {
+          const x = 54 + index*49;
+          const y = 82 - index*3;
+          const swing = Math.sin(time*1.5 + index*.7) * 2.6;
+          lines([[x,y-10],[x+swing,y]], "#e9a3ab");
+          disc(x+swing,y+3,6,"#df6b85",true);
+          lines([[x+swing,y+8],[x+swing+.5,y+13]], "#f1a5a9");
+        }
+        for (let index = 0; index < 4; index += 1) {
+          const y = 139 + index*8;
+          const x = 212 - index*5;
+          lines([[x-9,y],[x+11,y],[x+15,y+7],[x-10,y+7],[x-9,y]], "#ac7888");
+        }
+        function child(x, y, coat, stride, pinwheel = false) {
+          disc(x,y,5.8,"#d59b9a",true);
+          shape([[x-6,y+1],[x-6,y-4],[x-3,y-7],[x+4,y-7],[x+6,y-3]], "#261827");
+          shape([[x-5,y+6],[x+4,y+6],[x+8,y+21],[x-8,y+21]], coat);
+          lines([[x-4,y+21],[x-7-stride,y+32],[x-11-stride,y+33]], "#1f1320", 3);
+          lines([[x+3,y+21],[x+7+stride,y+31],[x+12+stride,y+31]], "#1f1320", 3);
+          lines([[x-5,y+9],[x-12,y+15],[x-14,y+12]], coat, 3);
+          lines([[x+4,y+9],[x+11,y+11],[x+15,y+5]], coat, 3);
+          if (pinwheel) {
+            const px = x+18, py = y-7;
+            lines([[x+14,y+7],[px,py]], "#efb4b1");
+            for (let blade = 0; blade < 4; blade += 1) {
+              const a = time*2.1 + blade*Math.PI/2;
+              shape([[px,py],[px+8*Math.cos(a),py+8*Math.sin(a)],[px+5*Math.cos(a+.85),py+5*Math.sin(a+.85)]], blade%2 ? "#f3b6c1" : "#c85c85");
+            }
+          }
+        }
+        const step = Math.sin(time*2) * 2.4;
+        child(169+step, 103-Math.abs(step)*.4, "#bd627c", step, true);
+        child(232-step*.5, 110, "#be8293", -step);
+
+        shape([[354,135],[357,34],[363,19],[368,39],[365,132]], "#2b1727");
+        for (let index = 0; index < 12; index += 1) {
+          const x = 316 + (index*29)%115;
+          const y = 9 + (index*17)%44;
+          disc(x,y,14+index%4*2,index%2 ? "#41273a" : "#563245",true);
+        }
+        for (let index = 0; index < 6; index += 1) {
+          const progress = (time*.11 + index*.23)%1;
+          const x = 294 + index*14 + Math.sin(progress*6+index)*8;
+          const y = 17 + progress*104;
+          ink.globalAlpha = Math.sin(progress*Math.PI)*.7;
+          shape([[x-2,y],[x+2,y-2],[x+3,y],[x,y+2]], "#f0ad9c");
+        }
+        ink.globalAlpha = 1;
+        break;
+      }
+      case "city": {
+        for (let index = 0; index < 15; index += 1) {
+          const x = 20 + index*26;
+          const y = 31 + Math.abs(index-7)*8 + (index*37)%28;
+          ink.fillStyle = index % 2 ? "#281326" : "#341830";
+          ink.fillRect(x, y, 20, 166-y);
+          lines([[x,166],[x,y],[x+20,y],[x+20,166]], index % 3 ? dim : pink);
+          for (let floor = y+8; floor < 161; floor += 8) lines([[x+5,floor],[x+15,floor]], index % 3 ? "#663853" : (Math.sin(time*1.4+index+floor*.2) > -.23 ? "#ed8bbe" : "#a75e86"));
+        }
+        lines([[0,166],[420,166]], pink, 2);
+        lines([[210,13],[210,35]], pale);
+        break;
+      }
+      case "record": {
+        disc(209, 90, 76, "#160d18", true);
+        for (let radius = 27; radius <= 76; radius += 3) disc(209,90,radius,radius % 2 ? "#713a5c" : "#451d38");
+        disc(209,90,22,pink,true);
+        disc(209,90,4,"#1d0d1b",true);
+        const angle = time*1.3;
+        lines([[209+53*Math.cos(angle),90+53*Math.sin(angle)],[209+70*Math.cos(angle),90+70*Math.sin(angle)]], "#a55d86");
+        disc(209+15*Math.cos(angle),90+15*Math.sin(angle),2,"#6a3157",true);
+        lines([[319,33],[295,62],[287,102],[273,112]], pale, 2);
+        disc(319,33,9,dim);
+        star(98,69,9,pink);
+        star(111,106,4,pale);
+        break;
+      }
+      case "room": {
+        const center = [206,79];
+        [[0,0],[420,0],[0,180],[420,180],[94,180],[320,180]].forEach(point => lines([center,point],dim));
+        [1, .76, .53, .31].forEach(scale => {
+          const x = 154*scale, y = 73*scale;
+          lines([[206-x,79-y],[206+x,79-y],[206+x,79+y],[206-x,79+y],[206-x,79-y]],pink);
+        });
+        lines([[52,152],[360,152]],pale);
+        const depth = (1 - Math.cos(time * 1.1)) / 2;
+        disc(206,79,6-depth*2,pale,true);
+        disc(206,79,10+depth*12,dim);
+        break;
+      }
+      case "theater": {
+        for (let index = 0; index < 7; index += 1) {
+          lines([[40+index*8,150],[40+index*8,36+index*7],[380-index*8,36+index*7],[380-index*8,150]], index % 2 ? dim : "#ad4f81");
+        }
+        lines([[0,151],[420,151]],pink,2);
+        lines([[146,127],[170,127],[180,115],[193,140],[211,102],[226,134],[240,119],[251,127],[274,127]].map(([x,y]) => [x, 127+(y-127)*(.84+.16*Math.cos(time*3.1))]),pale,2);
+        break;
+      }
     }
   }
-  return canvas;
+  return watchArtwork(canvas, paint);
 }
 
 function signalArt(index, project) {
@@ -214,13 +365,14 @@ function signalArt(index, project) {
 
 function renderCards() {
   const grid = document.querySelector("#projects");
+  clearArtwork(grid);
   grid.replaceChildren();
   content.projects.forEach((project, index) => {
     if (project.draft) return;
     if (activeFilter !== "All" && project.category !== activeFilter) return;
     const card = create("a", null, {class: "project-card", href: `#project/${project.id}`});
     const image = create("div", null, {class: "thumbnail"});
-    image.append(project.cover ? create("img", null, {src: project.cover, alt: "", loading: "lazy"}) : signalArt(index, project));
+    image.append(project.cover ? coverImage(project, {loading: "lazy"}) : signalArt(index, project));
     const copy = create("div", null, {class: "card-copy"});
     copy.append(create("small", project.medium.toUpperCase()), create("h3", project.title));
     if (project.summary) copy.append(create("p", project.summary));
@@ -256,7 +408,7 @@ function renderHome() {
   document.querySelector("#hero-project-title").textContent = featured.title;
   heroLink.href = `#project/${featured.id}`;
   heroLink.setAttribute("aria-label", `Open ${featured.title}`);
-  if (featured.cover) heroLink.prepend(create("img", null, {src: featured.cover, alt: "", fetchpriority: "high"}));
+  if (featured.cover) heroLink.prepend(coverImage(featured, {fetchpriority: "high"}));
   else if (featured.id === "the-wheel-of-fate") heroLink.prepend(signalArt(0, featured));
   document.querySelector("#tagline").textContent = content.site.tagline;
   const filters = document.querySelector("#filters");
@@ -314,7 +466,7 @@ function renderDetail(project) {
   if (project.cover || project.artwork) {
     head.classList.add("detail-head-with-art");
     const art = create("div", null, {class: "detail-art", "aria-hidden": "true"});
-    art.append(project.cover ? create("img", null, {src: project.cover, alt: ""}) : projectArtwork(project.artwork));
+    art.append(project.cover ? coverImage(project) : projectArtwork(project.artwork));
     head.append(art);
   }
   page.append(head);
@@ -368,6 +520,7 @@ function renderDetail(project) {
 }
 
 function render() {
+  clearArtwork(screen);
   const fragment = location.hash.slice(1);
   const project = fragment.startsWith("project/") ? projectById(fragment.slice(8)) : null;
   if (project) renderDetail(project);
