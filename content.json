@@ -172,22 +172,6 @@
       "artwork": "spotlight"
     },
     {
-      "id": "ai-shang-ni-wan-sui",
-      "title": "Aishang Ni Wansui (爱上你万岁)",
-      "artwork": "stage",
-      "category": "Performance",
-      "medium": "Underground idol performance",
-      "summary": "An onstage vocal and dance performance as KAMA.",
-      "role": "Vocals and dance",
-      "media": [
-        {
-          "type": "link",
-          "fallbackUrl": "https://v.douyin.com/_KRByIS1jfY/",
-          "fallbackLabel": "Watch the performance on Douyin"
-        }
-      ]
-    },
-    {
       "id": "dream-weaver",
       "title": "Dream Weaver",
       "category": "Sound",
