@@ -1,0 +1,281 @@
+{
+  "site": {
+    "title": "PINK SIGNAL",
+    "tagline": "Sound, moving image,\nand interactive worlds.",
+    "featuredProject": "the-wheel-of-fate"
+  },
+  "profile": {
+    "name": "Yunheng (Scarlett) Jiang",
+    "location": "",
+    "bio": "Yunheng (Scarlett) Jiang is a composer, sound designer, and media artist studying Performing Arts Technology at the University of Michigan. As the founder and music producer of the underground idol group Sakayume, she became attentive to the rhythm a crowd brings to a song. That attention carries into her scores for film and games, her spatial audio work in VR, and her interactive installations. In The Wheel of Fate, a participant’s heartbeat sets the pace of the music, while the movement of a handmade hydrophone through water dissolves a remembered scene. She is drawn to the moment when someone hears a work respond to a small gesture of their own.",
+    "statement": "",
+    "education": "",
+    "experience": "",
+    "skills": "Composition & scoring\nSongwriting, arranging, music production, film scoring, and game scoring\n\nStudio & live audio\nPro Tools, Logic Pro, Ableton Live, REAPER, multitrack recording, mixing, signal routing, Dante, and QLab\n\nSpatial audio & sound design\nAmbisonics, binaural audio, IEM Plug-in Suite, and sound design for theater and games\n\nInteractive media & programming\nMax/MSP/Jitter, ChucK, Faust, Processing, Arduino, Unity, VR development, C++, and Java",
+    "email": "",
+    "website": "",
+    "cv": ""
+  },
+  "projects": [
+    {
+      "id": "the-wheel-of-fate",
+      "title": "The Wheel of Fate",
+      "category": "Featured",
+      "medium": "Interactive audiovisual installation",
+      "cover": "assets/images/wheel-of-fate/memory-scene.jpg",
+      "concept": "Wheel of Fate is an interactive audiovisual installation exploring embodiment, memory, forgetting, and rebirth. Inspired by the Chinese mythology of Meng Po’s soup, the work guides each participant through a cycle shaped by their own biological signals and personal memories.",
+      "tools": "Arduino · Max/Jitter · ChucK · Local AI · Pulse sensor · Handmade hydrophone",
+      "stages": [
+        {
+          "title": "Heartbeat and the Body",
+          "text": "A pulse sensor connected to Arduino captures the participant’s heartbeat. In Max and Jitter, each beat gradually assembles a luminous body from blue-white particles, while ChucK transforms the heartbeat into an evolving musical composition.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/heartbeat-particles.jpg",
+            "label": "Blue-white particles and pink traces in the heartbeat visualization",
+            "alt": "Bright particles and intersecting lines over a dark field, with looping pink traces near the center"
+          }
+        },
+        {
+          "title": "Speaking the Memory",
+          "text": "The participant then speaks about a personal regret. A local AI system interprets the recording and reconstructs its essential people, objects, setting, and atmosphere as a glowing memory scene.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/memory-scene.jpg",
+            "label": "A reconstructed memory scene",
+            "alt": "Glowing outlines of two figures, a train car, and a hanging light against a dark field"
+          }
+        },
+        {
+          "title": "Dissolution and Rebirth",
+          "text": "Finally, the participant moves a handmade hydrophone through water. The signal controls the memory’s gradual dissolution in Max and generates a dreamlike soundscape in ChucK. When the memory disappears, a final chime marks the transition into forgetting and rebirth.\n\nI chose the silicone-and-acrylic hydrophone for the final installation. In my tests, the VytaFlex 20 prototype was too insensitive for the water interaction.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/hydrophone-prototypes.jpg",
+            "label": "The selected silicone-and-acrylic hydrophone (left) and VytaFlex 20 prototype tests (right)",
+            "alt": "Three handheld hydrophone prototypes showing a transparent bolted enclosure, a black rubber housing, and an exposed gold-colored disc"
+          }
+        }
+      ],
+      "technicalDetails": [
+        {
+          "title": "Arduino · Heartbeat Input",
+          "text": "An Arduino connected to a pulse sensor captures the heartbeat that drives the installation. The heartbeat prototype shown here, labeled Two Bodies in the sketch, uses an Arduino UNO R4 WiFi to read an analog pulse sensor on A0 and send beat events to Max over USB serial. A raw-signal mode helps check the waveform and tune the detection threshold for noise.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/arduino-heartbeat-prototype.png",
+            "label": "Arduino sketch for the Two Bodies heartbeat prototype",
+            "alt": "Arduino IDE showing the Two_Bodies_Heartbeat_R4 sketch, the UNO R4 WiFi board, analog input A0, and the pulse detection threshold",
+            "fullSize": true
+          }
+        },
+        {
+          "title": "ChucK · Generative Sound",
+          "text": "In Heartstrings.ck, each OSC beat event triggers a low synthesized thud and a resonant struck tone. The participant’s pulse sets the pace of four six-beat phrases in D major pentatonic. Echo and reverb let the notes overlap as the participant’s rhythm changes. In the water stage, ChucK generates the soundscape that accompanies the fading memory.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/chuck-heartstrings.png",
+            "label": "Heartstrings.ck showing the pulse synthesis, note sequence, echo, and reverb",
+            "alt": "ChucK code showing a sine oscillator and a ModalBar voice, D major pentatonic notes, a feedback delay, and reverb",
+            "fullSize": true
+          }
+        },
+        {
+          "title": "Max/Jitter · Visuals and Interaction",
+          "text": "Max/Jitter renders the particle body and dissolves the reconstructed memory in response to the hydrophone signal. The control patch shows the live input controls, ritual phases, and how much of the memory has faded.",
+          "image": {
+            "type": "image",
+            "src": "assets/images/wheel-of-fate/max-controls.jpg",
+            "label": "Max control patch for the installation’s phases and live inputs",
+            "alt": "Max interface showing the birth, skin, dissolve, Meng Po, and rebirth phases with live heartbeat and hydrophone controls",
+            "fullSize": true
+          }
+        }
+      ],
+      "closingQuestion": "Are we defined by the body that keeps us alive, or by the memories we eventually leave behind?",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://drive.google.com/file/d/1gAOPB7qgGadW6s5m0j8zGAYShDoACkA6/preview",
+          "label": "The Wheel of Fate",
+          "fallbackUrl": "https://drive.google.com/file/d/1gAOPB7qgGadW6s5m0j8zGAYShDoACkA6/view?usp=sharing",
+          "fallbackLabel": "Open video in Google Drive"
+        },
+        {
+          "type": "image",
+          "src": "assets/images/wheel-of-fate/installation.jpg",
+          "label": "Installation setup with Arduino, narration microphone, and hydrophone",
+          "alt": "A participant holds a wired pulse sensor and moves a hydrophone through a bowl of water beside an Arduino board, laptop, and audio interface"
+        }
+      ]
+    },
+    {
+      "id": "dream-weaver",
+      "title": "Dream Weaver",
+      "category": "Sound",
+      "medium": "Game score",
+      "summary": "Game music shaped by a theme of Chinese nostalgia.",
+      "role": "Game scoring",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://drive.google.com/file/d/1EDq1kBBOymZjBKAjVvveWoWxOZyncJRS/preview",
+          "label": "Dream Weaver · Game scoring excerpt",
+          "fallbackUrl": "https://drive.google.com/file/d/1EDq1kBBOymZjBKAjVvveWoWxOZyncJRS/view?usp=sharing",
+          "fallbackLabel": "Open video in Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "metropolis",
+      "title": "Film Scoring of Metropolis (1927)",
+      "category": "Sound",
+      "medium": "Film score",
+      "summary": "A film-scoring study in musical proportion and the contrast between machinery and people.",
+      "role": "Film scoring",
+      "credits": "Guidance from Katie Hopgood",
+      "process": "With guidance from Katie Hopgood, I learned how the golden ratio can shape the structure of a film score. She challenged me to use music to give different machines distinct identities and to make the human presence audible alongside them.",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://drive.google.com/file/d/1V-uj4LL3yydd4Z2pEekbrGCd1qEBr8M1/preview",
+          "label": "Metropolis · Film scoring excerpt",
+          "fallbackUrl": "https://drive.google.com/file/d/1V-uj4LL3yydd4Z2pEekbrGCd1qEBr8M1/view?usp=sharing",
+          "fallbackLabel": "Open video in Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "night-falls",
+      "title": "Night Falls",
+      "category": "Sound",
+      "medium": "Original song",
+      "summary": "Night Falls is the first song I wrote for another girl group.",
+      "role": "Songwriting",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://bandcamp.com/EmbeddedPlayer/v=2/track=4286599410/size=large/tracklist=false/artwork=small/",
+          "label": "Night Falls · Bandcamp player",
+          "format": "audio-player",
+          "fallbackUrl": "https://kama23.bandcamp.com/track/night-falls",
+          "fallbackLabel": "Listen on Bandcamp"
+        }
+      ]
+    },
+    {
+      "id": "vr-game",
+      "title": "VR Immersive Media",
+      "category": "Interactive",
+      "medium": "VR coursework",
+      "summary": "A series of VR studies in Unity exploring how sound can guide movement and shape the way players perceive space.",
+      "tools": "Unity · Spatial audio",
+      "concept": "I adapted a claw-machine game for VR, where players move and lean to judge the claw’s position. In a separate worldbuilding study, I designed three areas with distinct acoustic behaviors. These projects taught me to use spatial sound for orientation, interaction feedback, and atmosphere as players move through a virtual environment.",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://drive.google.com/file/d/1Fo6mdptp1D_JcfM8FmPrcaTIZQ-M_7MB/preview",
+          "label": "VR Immersive Media · PDF",
+          "format": "document",
+          "fallbackUrl": "https://drive.google.com/file/d/1Fo6mdptp1D_JcfM8FmPrcaTIZQ-M_7MB/view?usp=sharing",
+          "fallbackLabel": "Open PDF in Google Drive"
+        }
+      ]
+    },
+    {
+      "id": "two-bodies",
+      "draft": true,
+      "title": "Two Bodies",
+      "category": "Featured",
+      "medium": "Multimedia project",
+      "year": "",
+      "summary": "Add a one-sentence description of the project.",
+      "cover": "assets/images/two-bodies-cover.jpg",
+      "role": "",
+      "tools": "",
+      "credits": "",
+      "concept": "Explain the project question, artistic context, and intended experience.",
+      "process": "Show how the idea developed through experiments, prototypes, and technical decisions.",
+      "cue": "",
+      "requirements": "",
+      "externalUrl": "",
+      "media": []
+    },
+    {
+      "id": "song-video",
+      "draft": true,
+      "title": "Song Video",
+      "category": "Video",
+      "medium": "Moving image",
+      "year": "",
+      "summary": "Song, image, performance, and atmosphere.",
+      "cover": "",
+      "role": "",
+      "tools": "",
+      "credits": "",
+      "concept": "Add the concept and relationship between the song and image.",
+      "process": "Add production notes, editing choices, and visual experiments.",
+      "cue": "",
+      "requirements": "Headphones recommended.",
+      "externalUrl": "",
+      "media": []
+    },
+    {
+      "id": "song-recording",
+      "draft": true,
+      "title": "Song Recording",
+      "category": "Sound",
+      "medium": "Recorded music",
+      "year": "",
+      "summary": "Composition, performance, recording, and production.",
+      "cover": "",
+      "role": "",
+      "tools": "",
+      "credits": "",
+      "concept": "Add the musical idea and what you wanted the listener to feel or notice.",
+      "process": "Add recording, editing, mixing, and arrangement decisions.",
+      "cue": "",
+      "requirements": "Headphones recommended.",
+      "externalUrl": "",
+      "media": []
+    },
+    {
+      "id": "max-design",
+      "draft": true,
+      "title": "Max Design",
+      "category": "Interactive",
+      "medium": "Max / MSP",
+      "year": "",
+      "summary": "A playable system for real-time sound or media.",
+      "cover": "",
+      "role": "",
+      "tools": "Max/MSP",
+      "credits": "",
+      "concept": "Add the interaction model and the creative problem addressed by the patch.",
+      "process": "Document signal flow, mapping, testing, and iteration.",
+      "cue": "",
+      "requirements": "",
+      "externalUrl": "",
+      "media": []
+    },
+    {
+      "id": "electronic-music",
+      "draft": true,
+      "title": "Electronic Music",
+      "category": "Sound",
+      "medium": "Electronic composition",
+      "year": "",
+      "summary": "Synthesis, texture, rhythm, and spatial listening.",
+      "cover": "",
+      "role": "",
+      "tools": "",
+      "credits": "",
+      "concept": "Add the musical system, source material, or research behind the composition.",
+      "process": "Describe synthesis, sampling, arrangement, performance, or spatialization.",
+      "cue": "",
+      "requirements": "Headphones recommended.",
+      "externalUrl": "",
+      "media": []
+    }
+  ]
+}
