@@ -25,6 +25,7 @@ function safeExternal(label, href, className) {
 const artworkMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const artworkDrawers = new WeakMap();
 const visibleArtwork = new Set();
+const pointerArtwork = new WeakMap();
 let motionPaused = false;
 let motionFrame;
 let lastDraw = 0;
@@ -47,6 +48,9 @@ function syncArtworkMotion() {
   }
   if (artworkMotion.matches) {
     for (const art of visibleArtwork) artworkDrawers.get(art)(0);
+  }
+  if (!playing) {
+    for (const frame of document.querySelectorAll(".artwork-reactive")) resetPointerArtwork(frame);
   }
   const control = document.getElementById("artwork-motion");
   if (control) {
@@ -86,6 +90,31 @@ function coverImage(project, attributes = {}) {
     const drift = (1 - Math.cos(seconds * .55)) / 2;
     image.style.transform = "scale(" + (1 + drift * .045) + ")";
   });
+}
+
+function resetPointerArtwork(frame) {
+  const art = pointerArtwork.get(frame);
+  if (!art) return;
+  art.style.removeProperty("translate");
+  art.style.removeProperty("scale");
+  frame.style.removeProperty("--art-light");
+}
+
+function enablePointerArtwork(link, frame) {
+  const art = frame.querySelector("canvas, img");
+  if (!art) return;
+  pointerArtwork.set(frame, art);
+  frame.classList.add("artwork-reactive");
+  link.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || motionPaused || artworkMotion.matches) return;
+    const bounds = frame.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const y = Math.max(0, Math.min(1, (event.clientY - bounds.top) / bounds.height));
+    art.style.translate = `${(x - .5) * 12}px ${(y - .5) * 8}px`;
+    art.style.scale = "1.07";
+    frame.style.setProperty("--art-light", `radial-gradient(circle at ${x * 100}% ${y * 100}%, #ffb3db38, transparent 58%)`);
+  });
+  link.addEventListener("pointerleave", () => resetPointerArtwork(frame));
 }
 
 artworkMotion.addEventListener("change", syncArtworkMotion);
@@ -373,6 +402,7 @@ function renderCards() {
     const card = create("a", null, {class: "project-card", href: `#project/${project.id}`});
     const image = create("div", null, {class: "thumbnail"});
     image.append(project.cover ? coverImage(project, {loading: "lazy"}) : signalArt(index, project));
+    enablePointerArtwork(card, image);
     const copy = create("div", null, {class: "card-copy"});
     copy.append(create("small", project.medium.toUpperCase()), create("h3", project.title));
     if (project.summary) copy.append(create("p", project.summary));
@@ -410,6 +440,7 @@ function renderHome() {
   heroLink.setAttribute("aria-label", `Open ${featured.title}`);
   if (featured.cover) heroLink.prepend(coverImage(featured, {fetchpriority: "high"}));
   else if (featured.id === "the-wheel-of-fate") heroLink.prepend(signalArt(0, featured));
+  enablePointerArtwork(heroLink, heroLink);
   document.querySelector("#tagline").textContent = content.site.tagline;
   const filters = document.querySelector("#filters");
   const categories = new Set(content.projects.filter(project => !project.draft).map(project => project.category));
@@ -455,6 +486,56 @@ function renderAsset(asset) {
   return figure;
 }
 
+function renderRitualPreview(project) {
+  const [heartbeat, memory] = project.stages;
+  const states = [
+    {image: heartbeat.image, action: "Send a heartbeat", caption: "Begin with a single pulse."},
+    {image: heartbeat.image, action: "Reveal the memory", caption: "The pulse gives the body form."},
+    {image: memory.image, action: "Stir the water", caption: "A personal memory takes shape."},
+    {image: memory.image, action: "Begin again", caption: "The memory dissolves. The cycle can begin again."}
+  ];
+  const section = create("section", null, {class: "ritual-preview", "aria-labelledby": "ritual-preview-title"});
+  const heading = create("h2", "Try the ritual", {id: "ritual-preview-title"});
+  const note = create("p", "A short visual preview of the installation’s interaction.");
+  const stage = create("div", null, {class: "ritual-stage"});
+  const image = create("img", null, {loading: "lazy"});
+  const controls = create("div", null, {class: "ritual-controls"});
+  const caption = create("p", null, {role: "status", "aria-atomic": "true"});
+  const action = create("button", null, {type: "button", class: "button primary"});
+  let step = 0;
+  function showStep() {
+    const state = states[step];
+    stage.dataset.step = String(step);
+    image.src = state.image.src;
+    image.alt = state.image.alt || "";
+    caption.textContent = state.caption;
+    action.textContent = state.action;
+  }
+  action.addEventListener("click", () => {
+    step = (step + 1) % states.length;
+    showStep();
+  });
+  stage.append(image);
+  controls.append(caption, action);
+  section.append(heading, note, stage, controls);
+  showStep();
+  return section;
+}
+
+function renderProjectNavigation(project) {
+  const projects = content.projects.filter(item => !item.draft);
+  const index = projects.indexOf(project);
+  if (index < 0 || projects.length < 2) return null;
+  const nav = create("nav", null, {class: "project-neighbors", "aria-label": "Browse projects"});
+  for (const [label, neighbor] of [["Previous project", projects[index - 1]], ["Next project", projects[index + 1]]]) {
+    if (!neighbor) continue;
+    const link = create("a", null, {class: "button", href: `#project/${neighbor.id}`});
+    link.append(create("small", label), create("strong", neighbor.title));
+    nav.append(link);
+  }
+  return nav;
+}
+
 function renderDetail(project) {
   const page = create("article", null, {class: "detail"});
   page.append(create("a", "All work", {href: "#work", class: "button"}));
@@ -479,6 +560,9 @@ function renderDetail(project) {
   if (external) media.append(external);
   if (!(project.media || []).length && !external) media.append(create("p", "Project media will appear here.", {class: "empty"}));
   main.append(media);
+  if (project.id === "the-wheel-of-fate" && project.stages?.[0]?.image && project.stages?.[1]?.image) {
+    main.append(renderRitualPreview(project));
+  }
   [["Concept & context", project.concept], ["Process & technical decisions", project.process]].forEach(([heading, value]) => {
     if (!value) return;
     const section = create("section");
@@ -516,6 +600,8 @@ function renderDetail(project) {
   aside.append(meta);
   grid.append(main, aside);
   page.append(grid);
+  const neighbors = renderProjectNavigation(project);
+  if (neighbors) page.append(neighbors);
   screen.replaceChildren(page);
 }
 
@@ -534,7 +620,14 @@ function scrollToHash() {
 }
 
 window.addEventListener("hashchange", () => {
-  if (content) { render(); scrollToHash(); }
+  if (!content) return;
+  render();
+  scrollToHash();
+  const title = screen.querySelector(".detail h1");
+  if (title) {
+    title.tabIndex = -1;
+    title.focus({preventScroll: true});
+  }
 });
 
 fetch("./content.json", {cache: "no-store"})
