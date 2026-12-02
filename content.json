@@ -119,7 +119,7 @@
       "summary": "Assistant sound design for the University of Michigan’s production of eight Samuel Beckett short plays at the Arthur Miller Theatre.",
       "role": "Scarlett Jiang · Assistant Sound Designer",
       "credits": "University of Michigan Department of Theatre & Drama · Director: Malcolm Tulip · Sound Designer: Katie Hopgood",
-      "process": "I contributed sound design, mixed a broadcast-style vocal effect, and handled sound switching during live performances. I tested and adjusted the floor microphones, monitored how the effects sounded in the theatre, and relayed listening notes to the faculty supervisor in real time.",
+      "process": "I contributed sound design, mixed a broadcast-style vocal effect, and handled sound switching during live performances. I tested and adjusted the floor microphones, monitored how the effects sounded in the theatre, and relayed listening notes to the faculty supervisor in real time.\n\nI learned to use QLab and to listen for cues closely enough to follow the timing of a live performance. I also learned how to talk with the director in the theatre about what an effect should do in a scene and how it was coming across in the room.",
       "media": [
         {
           "type": "link",
@@ -131,7 +131,8 @@
           "fallbackUrl": "https://umichsmtd.photoshelter.com/gallery/Full-Album-Time-Passes-September-2026-Robert-Coelius-Photo/G0000480pKILSsNU/1/C0000oLqTr96eQ2o",
           "fallbackLabel": "View production photos by Robert Coelius"
         }
-      ]
+      ],
+      "tools": "QLab"
     },
     {
       "id": "ji-ming-yue",
