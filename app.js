@@ -433,14 +433,6 @@ function renderProfile() {
 
 function renderHome() {
   screen.replaceChildren(document.querySelector("#home-template").content.cloneNode(true));
-  const featured = projectById(content.site.featuredProject) || content.projects[0];
-  const heroLink = document.querySelector("#hero-link");
-  document.querySelector("#hero-project-title").textContent = featured.title;
-  heroLink.href = `#project/${featured.id}`;
-  heroLink.setAttribute("aria-label", `Open ${featured.title}`);
-  if (featured.cover) heroLink.prepend(coverImage(featured, {fetchpriority: "high"}));
-  else if (featured.id === "the-wheel-of-fate") heroLink.prepend(signalArt(0, featured));
-  enablePointerArtwork(heroLink, heroLink);
   document.querySelector("#tagline").textContent = content.site.tagline;
   const filters = document.querySelector("#filters");
   const categories = new Set(content.projects.filter(project => !project.draft).map(project => project.category));
