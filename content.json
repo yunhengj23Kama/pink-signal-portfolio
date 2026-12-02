@@ -18,6 +18,22 @@
   },
   "projects": [
     {
+      "id": "ai-shang-ni-wan-sui",
+      "title": "Aishang Ni Wansui (爱上你万岁)",
+      "artwork": "stage",
+      "category": "Performance",
+      "medium": "Underground idol performance",
+      "summary": "An onstage vocal and dance performance as KAMA.",
+      "role": "Vocals and dance",
+      "media": [
+        {
+          "type": "link",
+          "fallbackUrl": "https://v.douyin.com/_KRByIS1jfY/",
+          "fallbackLabel": "Watch the performance on Douyin"
+        }
+      ]
+    },
+    {
       "id": "the-wheel-of-fate",
       "title": "The Wheel of Fate",
       "category": "Featured",
@@ -125,7 +141,8 @@
           "fallbackUrl": "https://www.bilibili.com/video/BV1v5yHzEExc/",
           "fallbackLabel": "Watch on Bilibili"
         }
-      ]
+      ],
+      "artwork": "moon"
     },
     {
       "id": "dream-weaver",
@@ -142,7 +159,8 @@
           "fallbackUrl": "https://drive.google.com/file/d/1EDq1kBBOymZjBKAjVvveWoWxOZyncJRS/view?usp=sharing",
           "fallbackLabel": "Open video in Google Drive"
         }
-      ]
+      ],
+      "artwork": "landscape"
     },
     {
       "id": "metropolis",
@@ -161,7 +179,8 @@
           "fallbackUrl": "https://drive.google.com/file/d/1V-uj4LL3yydd4Z2pEekbrGCd1qEBr8M1/view?usp=sharing",
           "fallbackLabel": "Open video in Google Drive"
         }
-      ]
+      ],
+      "artwork": "city"
     },
     {
       "id": "night-falls",
@@ -179,7 +198,8 @@
           "fallbackUrl": "https://kama23.bandcamp.com/track/night-falls",
           "fallbackLabel": "Listen on Bandcamp"
         }
-      ]
+      ],
+      "artwork": "record"
     },
     {
       "id": "vr-game",
@@ -198,7 +218,8 @@
           "fallbackUrl": "https://drive.google.com/file/d/1Fo6mdptp1D_JcfM8FmPrcaTIZQ-M_7MB/view?usp=sharing",
           "fallbackLabel": "Open PDF in Google Drive"
         }
-      ]
+      ],
+      "artwork": "room"
     },
     {
       "id": "two-bodies",
