@@ -34,6 +34,30 @@
       ]
     },
     {
+      "id": "time-passes",
+      "title": "Time Passes: 8 Short Plays by Samuel Beckett",
+      "artwork": "theater",
+      "category": "Sound",
+      "medium": "Theatre sound design",
+      "year": "2026",
+      "summary": "Assistant sound design for the University of Michigan’s production of eight Samuel Beckett short plays at the Arthur Miller Theatre.",
+      "role": "Scarlett Jiang · Assistant Sound Designer",
+      "credits": "University of Michigan Department of Theatre & Drama · Director: Malcolm Tulip · Sound Designer: Katie Hopgood",
+      "process": "I contributed sound design, mixed a broadcast-style vocal effect, and handled sound switching during live performances. I tested and adjusted the floor microphones, monitored how the effects sounded in the theatre, and relayed listening notes to the faculty supervisor in real time.",
+      "media": [
+        {
+          "type": "link",
+          "fallbackUrl": "https://smtd.umich.edu/programs/26-27-time-passes/",
+          "fallbackLabel": "View the U-M production program"
+        },
+        {
+          "type": "link",
+          "fallbackUrl": "https://umichsmtd.photoshelter.com/gallery/Full-Album-Time-Passes-September-2026-Robert-Coelius-Photo/G0000480pKILSsNU/1/C0000oLqTr96eQ2o",
+          "fallbackLabel": "View production photos by Robert Coelius"
+        }
+      ]
+    },
+    {
       "id": "the-wheel-of-fate",
       "title": "The Wheel of Fate",
       "category": "Featured",
