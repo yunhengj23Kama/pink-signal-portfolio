@@ -7,7 +7,31 @@
   <meta name="description" content="A graduate application portfolio spanning sound, moving image, Max/MSP, electronic music, and VR game design.">
   <title>Yunheng (Scarlett) Jiang (aka KAMA) — Graduate Portfolio</title>
   <link rel="stylesheet" href="./style.css?v=project-interactions">
-  <script type="module" src="./app.js?v=project-interactions"></script>
+  <script type="module" src="./app.js?v=cv-entry"></script>
+  <style>
+    .hero-cv {
+      display: grid;
+      place-items: center;
+      min-height: 300px;
+      padding: clamp(1.4rem, 5vw, 3.5rem);
+      background: radial-gradient(ellipse at 72% 30%, #52223f, #1b101c 62%);
+      text-decoration: none;
+    }
+    .hero-cv:hover .cv-paper, .hero-cv:focus-visible .cv-paper {border-color: var(--pink)}
+    .cv-paper {
+      display: grid;
+      gap: .8rem;
+      width: min(100%, 25rem);
+      padding: clamp(1.35rem, 4vw, 2.5rem);
+      background: #18101a;
+      border: 1px solid #87516e;
+      box-shadow: 7px 7px 0 #170c17;
+    }
+    .cv-paper small {color: var(--pink); font: .85rem var(--mono); letter-spacing: .10em}
+    .cv-paper strong {font-size: clamp(1.7rem, 3vw, 2.65rem); line-height: 1.04; letter-spacing: -.055em}
+    .cv-paper .cv-fields {color: var(--muted)}
+    .cv-paper .cv-action {width: fit-content; margin-top: .5rem}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,10 +58,13 @@
         <p id="tagline" class="tagline">Sound, moving image,<br>and interactive worlds.</p>
         <a class="button primary" href="#work">Explore work</a>
       </div>
-      <a class="hero-image" id="hero-link" href="#work">
-        <span class="corner top"></span><span class="corner bottom"></span>
-        <span class="hero-label"><small>FEATURED WORK</small><strong id="hero-project-title"></strong></span>
-        <span class="plus" aria-hidden="true">+</span>
+      <a class="hero-cv" href="./cv.html">
+        <span class="cv-paper">
+          <small>CURRICULUM VITAE</small>
+          <strong>Yunheng (Scarlett) Jiang</strong>
+          <span class="cv-fields">Education, research, production, and selected music</span>
+          <span class="button primary cv-action">View CV</span>
+        </span>
       </a>
     </section>
 
