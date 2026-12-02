@@ -18,46 +18,6 @@
   },
   "projects": [
     {
-      "id": "ai-shang-ni-wan-sui",
-      "title": "Aishang Ni Wansui (爱上你万岁)",
-      "artwork": "stage",
-      "category": "Performance",
-      "medium": "Underground idol performance",
-      "summary": "An onstage vocal and dance performance as KAMA.",
-      "role": "Vocals and dance",
-      "media": [
-        {
-          "type": "link",
-          "fallbackUrl": "https://v.douyin.com/_KRByIS1jfY/",
-          "fallbackLabel": "Watch the performance on Douyin"
-        }
-      ]
-    },
-    {
-      "id": "time-passes",
-      "title": "Time Passes: 8 Short Plays by Samuel Beckett",
-      "artwork": "theater",
-      "category": "Sound",
-      "medium": "Theatre sound design",
-      "year": "2026",
-      "summary": "Assistant sound design for the University of Michigan’s production of eight Samuel Beckett short plays at the Arthur Miller Theatre.",
-      "role": "Scarlett Jiang · Assistant Sound Designer",
-      "credits": "University of Michigan Department of Theatre & Drama · Director: Malcolm Tulip · Sound Designer: Katie Hopgood",
-      "process": "I contributed sound design, mixed a broadcast-style vocal effect, and handled sound switching during live performances. I tested and adjusted the floor microphones, monitored how the effects sounded in the theatre, and relayed listening notes to the faculty supervisor in real time.",
-      "media": [
-        {
-          "type": "link",
-          "fallbackUrl": "https://smtd.umich.edu/programs/26-27-time-passes/",
-          "fallbackLabel": "View the U-M production program"
-        },
-        {
-          "type": "link",
-          "fallbackUrl": "https://umichsmtd.photoshelter.com/gallery/Full-Album-Time-Passes-September-2026-Robert-Coelius-Photo/G0000480pKILSsNU/1/C0000oLqTr96eQ2o",
-          "fallbackLabel": "View production photos by Robert Coelius"
-        }
-      ]
-    },
-    {
       "id": "the-wheel-of-fate",
       "title": "The Wheel of Fate",
       "category": "Featured",
@@ -150,6 +110,30 @@
       ]
     },
     {
+      "id": "time-passes",
+      "title": "Time Passes: 8 Short Plays by Samuel Beckett",
+      "artwork": "theater",
+      "category": "Sound",
+      "medium": "Theatre sound design",
+      "year": "2026",
+      "summary": "Assistant sound design for the University of Michigan’s production of eight Samuel Beckett short plays at the Arthur Miller Theatre.",
+      "role": "Scarlett Jiang · Assistant Sound Designer",
+      "credits": "University of Michigan Department of Theatre & Drama · Director: Malcolm Tulip · Sound Designer: Katie Hopgood",
+      "process": "I contributed sound design, mixed a broadcast-style vocal effect, and handled sound switching during live performances. I tested and adjusted the floor microphones, monitored how the effects sounded in the theatre, and relayed listening notes to the faculty supervisor in real time.",
+      "media": [
+        {
+          "type": "link",
+          "fallbackUrl": "https://smtd.umich.edu/programs/26-27-time-passes/",
+          "fallbackLabel": "View the U-M production program"
+        },
+        {
+          "type": "link",
+          "fallbackUrl": "https://umichsmtd.photoshelter.com/gallery/Full-Album-Time-Passes-September-2026-Robert-Coelius-Photo/G0000480pKILSsNU/1/C0000oLqTr96eQ2o",
+          "fallbackLabel": "View production photos by Robert Coelius"
+        }
+      ]
+    },
+    {
       "id": "ji-ming-yue",
       "title": "Ji Ming Yue (寄明月)",
       "category": "Performance",
@@ -167,6 +151,41 @@
         }
       ],
       "artwork": "moon"
+    },
+    {
+      "id": "idol",
+      "title": "IDOL (アイドル)",
+      "category": "Performance",
+      "medium": "Underground idol performance",
+      "summary": "A vocal and dance cover of YOASOBI’s “Idol,” performed as KAMA.",
+      "role": "Vocals and dance",
+      "media": [
+        {
+          "type": "embed",
+          "src": "https://www.tiktok.com/player/v1/7441296236205952286?autoplay=0",
+          "label": "IDOL (アイドル) · Vocal and dance performance",
+          "fallbackUrl": "https://www.tiktok.com/@kama.yun/video/7441296236205952286",
+          "fallbackLabel": "Watch on TikTok",
+          "format": "portrait-player"
+        }
+      ],
+      "artwork": "spotlight"
+    },
+    {
+      "id": "ai-shang-ni-wan-sui",
+      "title": "Aishang Ni Wansui (爱上你万岁)",
+      "artwork": "stage",
+      "category": "Performance",
+      "medium": "Underground idol performance",
+      "summary": "An onstage vocal and dance performance as KAMA.",
+      "role": "Vocals and dance",
+      "media": [
+        {
+          "type": "link",
+          "fallbackUrl": "https://v.douyin.com/_KRByIS1jfY/",
+          "fallbackLabel": "Watch the performance on Douyin"
+        }
+      ]
     },
     {
       "id": "dream-weaver",
