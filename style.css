@@ -68,3 +68,38 @@
   font: 650 clamp(.95rem, 2.1vw, 1.2rem)/1.2 var(--mono);
   letter-spacing: .08em;
 }
+
+.detail-head-with-art {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.detail-art {
+  overflow: hidden;
+  aspect-ratio: 7 / 3;
+  border: 1px solid var(--line);
+  background: #130d15;
+}
+
+.detail-art :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.asset iframe.portrait-player {
+  width: min(100%, 340px);
+  max-height: min(65vh, 600px);
+  margin-inline: auto;
+  aspect-ratio: 9 / 16;
+}
+
+.media-list > .button {justify-self: start}
+
+@media (max-width: 640px) {
+  .detail-head-with-art {grid-template-columns: 1fr}
+  .detail-art {max-height: 140px}
+}
