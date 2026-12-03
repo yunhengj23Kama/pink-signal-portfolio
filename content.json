@@ -216,7 +216,7 @@
       "category": "Sound",
       "medium": "Original song",
       "summary": "Night Falls is the first song I wrote for another girl group.",
-      "role": "Songwriting",
+      "role": "Songwriting · Recording",
       "media": [
         {
           "type": "embed",
@@ -227,7 +227,8 @@
           "fallbackLabel": "Listen on Bandcamp"
         }
       ],
-      "artwork": "record"
+      "artwork": "record",
+      "process": "I recorded the vocals, piano, and synthesizer tracks for the song."
     },
     {
       "id": "vr-game",
